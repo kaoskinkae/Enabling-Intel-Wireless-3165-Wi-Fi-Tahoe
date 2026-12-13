@@ -1,5 +1,9 @@
 # Intel Wireless 3165 on macOS Tahoe 26.4 and 26.5 beta 2
 
+> **Original work and credits**
+>
+> **Dortania** developed [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher). **lzhoang2801** created the experimental Tahoe fork. **[kgp](https://github.com/kgp-macPro/OCLP-lzhoang2801-amfipassbeta)** preserved and maintained the fork, integrated AMFIPass and documented the tests. **laobamac_yyds** contributed the amfipassbeta PatcherSupportPkg. **OpenIntelWireless** develops [itlwm](https://github.com/OpenIntelWireless/itlwm). See [full acknowledgments](#credits) below.
+
 This guide records my results with an experimental OCLP fork. Hardware paths and security settings vary by system. Keep a working EFI backup and an alternate network connection before testing.
 
 ## Test system
@@ -124,6 +128,6 @@ If either path is incorrect, the setup will not work as expected.
 
 <img width="225" height="80" alt="Screenshot" src="https://github.com/user-attachments/assets/cfc9344f-50ee-4c6d-a8b6-0daa92371f0f" />
 
-Special thanks to:
-Kgo
-InsanelyMac
+Special thanks to **Kgo** and **InsanelyMac**.
+
+[Verify the ZIP checksum](https://github.com/kaoskinkae/kaoskinkae/blob/main/CHECKSUMS.md#enabling-intel-wireless-3165-wi-fi-tahoe) · [Creator directory](https://github.com/kaoskinkae/kaoskinkae/blob/main/CREDITS.md)
