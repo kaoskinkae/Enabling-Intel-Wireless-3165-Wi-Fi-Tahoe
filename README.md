@@ -8,6 +8,21 @@
 
 This guide records my results with an experimental OCLP fork. Hardware paths and security settings vary by system. Keep a working EFI backup and an alternate network connection before testing.
 
+## Upstream releases · 2026-12-13
+
+The archived EFI is unchanged. Review these component versions individually before testing on a separate bootable copy.
+
+| Kext | KGP EFI 1.1.5 | Newer stable release | Published |
+| --- | --- | --- | --- |
+| AppleALC | 1.9.7 | [1.9.8 · acidanthera](https://github.com/acidanthera/AppleALC/releases/tag/1.9.8) | 2026-09-27 |
+| WhateverGreen | 1.7.0 | [1.7.1 · acidanthera](https://github.com/acidanthera/WhateverGreen/releases/tag/1.7.1) | 2026-09-27 |
+| VirtualSMC | 1.3.7 | [1.3.8 · acidanthera](https://github.com/acidanthera/VirtualSMC/releases/tag/1.3.8) | 2026-09-27 |
+| IntelLucy | 1.1.5 | [v.1.1.6 · Mieze](https://github.com/Mieze/IntelLucy/releases/tag/v.1.1.6) | 2026-05-02 |
+
+VirtualSMC includes SMCProcessor and SMCSuperIO. Compare those plugins together. The archive reports higher versions than the stable release pages for **CryptexFixup** (1.0.6 vs 1.0.5), **RTCMemoryFixup** (1.0.8 vs 1.0.7) and **IntelBluetoothFirmware / IntelBTPatcher** (2.5.0 vs 2.4.0). Check the build origin before changing them.
+
+[Verified package names, authors and checksums](https://github.com/kaoskinkae/kaoskinkae/blob/main/KEXTS.md)
+
 ## Test system
 
 | Component | Configuration |
