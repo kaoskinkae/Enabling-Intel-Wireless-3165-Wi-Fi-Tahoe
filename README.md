@@ -19,28 +19,15 @@ This guide records my results with an experimental OCLP fork. Hardware paths and
 
 ## Reported results
 
-These notes cover the experimental OCLP 3.0.0 Nightly fork by lzhoang2801 (development currently on hold), restoring the following functionality on macOS Tahoe 26.x:
+The original tests used lzhoang2801's experimental OCLP 3.0.0 Nightly fork. It is independent of Dortania's official releases.
 
-1. modern audio (AppleHDA) -- functional  
-
-2. modern Wi-Fi -- functional  
-
-3. AWDL stack:
-
-- AirDrop -- fully functional, bidirectional  
-- AirPlay -- functional
-
-- Screen Mirroring -- functional
-
-4. Continuity:
-  
-- Handoff -- functional (e.g. Mail, Notes, Safari)
-
-- Sidecar -- currently not functional  
-
-The fork is not an official upstream OCLP release and is not affiliated with Dortania
-
---------------------------
+| Feature | Result on this system |
+| --- | --- |
+| AppleHDA audio and Wi-Fi | Working |
+| AirDrop | Sending and receiving |
+| AirPlay and Screen Mirroring | Working |
+| Handoff | Working with Mail, Notes and Safari |
+| Sidecar | Unavailable |
 
 ## Credits
 
@@ -107,7 +94,7 @@ The fork is not an official upstream OCLP release and is not affiliated with Dor
 
 ## Choose the matching EFI example
 
-The [release archive](https://github.com/kaoskinkae/Enabling-Intel-Wireless-3165-Wi-Fi-Tahoe/releases) lists three examples. Compare the Intel folder with your own EFI before adapting individual entries.
+The [EFI-KGP-public-v1.1.5.zip (v1.1.5)](https://github.com/kaoskinkae/Enabling-Intel-Wireless-3165-Wi-Fi-Tahoe/releases/tag/v1.1.5) archive lists three examples. Compare the Intel folder with your own EFI before adapting individual entries.
 
 - `EFI-KGP-public-v.1.1.5-OCLP-Intel` for this Intel example
 - `EFI-KGP-public-v.1.1.5-OCLP-Broadcom` for Broadcom
@@ -124,7 +111,7 @@ In summary:
 - SSDT → injects *ARPT* and ensures proper integration and representation (structural requirement)
 Both components are required for a clean and working setup.
 
-**SSDT-PCI0-RP05-ARPT.aml**
+Example ACPI table — [SSDT-PCI0-RP05-ARPT.aml.zip (v.1.0)](https://github.com/kaoskinkae/Enabling-Intel-Wireless-3165-Wi-Fi-Tahoe/releases/tag/v.1.0)
 
 It is also important to note:
 
