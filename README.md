@@ -4,6 +4,8 @@
 >
 > **Dortania** developed [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher). **lzhoang2801** created the experimental Tahoe fork. **[kgp](https://github.com/kgp-macPro/OCLP-lzhoang2801-amfipassbeta)** preserved and maintained the fork, integrated AMFIPass and documented the tests. **laobamac_yyds** contributed the amfipassbeta PatcherSupportPkg. **OpenIntelWireless** develops [itlwm](https://github.com/OpenIntelWireless/itlwm). See [full acknowledgments](#credits) below.
 
+[![guide · Tahoe](https://img.shields.io/badge/guide-Tahoe-166b72?style=flat)](https://github.com/kaoskinkae/Enabling-Intel-Wireless-3165-Wi-Fi-Tahoe/releases) [![GitHub release downloads](https://img.shields.io/github/downloads/kaoskinkae/Enabling-Intel-Wireless-3165-Wi-Fi-Tahoe/total?label=downloads&color=385878)](https://github.com/kaoskinkae/Enabling-Intel-Wireless-3165-Wi-Fi-Tahoe/releases)
+
 This guide records my results with an experimental OCLP fork. Hardware paths and security settings vary by system. Keep a working EFI backup and an alternate network connection before testing.
 
 ## Test system
@@ -105,6 +107,8 @@ The [EFI-KGP-public-v1.1.5.zip (v1.1.5)](https://github.com/kaoskinkae/Enabling-
 - `EFI-KGP-public-v.1.1.5-BCMC` for the separate BCMC configuration
 
 ## Match the ACPI and PCI paths
+
+> **Check the standalone SSDT before loading it.** It expects `\_SB.PCI0.RP05.PXSX`, sets its status to zero and creates `ARPT` at address zero. Its property method calls an external five-argument `DTGP` method. Verify that method exists and check for duplicate status definitions. This table has no Darwin guard, so consider other operating systems loaded by the same bootloader. The full EFI archive also contains X299-specific tables. Do not copy the full folder onto the Pavilion.
 In this setup, it is important to clearly distinguish between the roles of DeviceProperties and the SSDT.
 The actual “conversion” to a Broadcom-compatible device is performed via DeviceProperties (Broadcom spoofing). This is the key mechanism that allows macOS to properly attach and initialize the Wi-Fi stack.
 The SSDT serves a different purpose. It injects an **ARPT** device at the correct ACPI path of the Wi-Fi controller and provides macOS-specific properties via **_DSM** (such as built-in, AAPL,slot-name, device_type, model, and name). This ensures that the device is properly represented within ACPI and IORegistry.
